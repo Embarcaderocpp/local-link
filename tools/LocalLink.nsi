@@ -1,6 +1,6 @@
 Target amd64-unicode
 Unicode true
-Name "LocalLink"
+Name "Local Link"
 OutFile "../dist/LocalLink.exe"
 Icon "LocalLink.ico"
 RequestExecutionLevel user
@@ -32,6 +32,6 @@ launch:
   IfErrors failed
   Quit
 failed:
-  MessageBox MB_ICONSTOP "Не удалось запустить LocalLink. Проверьте свободное место и права записи в $INSTDIR."
+  MessageBox MB_ICONSTOP "Не удалось запустить Local Link. Проверьте свободное место и права записи в $INSTDIR."
   SetErrorLevel 1
 SectionEnd

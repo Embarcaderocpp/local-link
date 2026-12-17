@@ -16,7 +16,7 @@ import javax.swing.*;
 public final class Main {
     static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("dd.MM HH:mm").withZone(ZoneId.systemDefault());
     private static final String HELP = """
-            LocalLink — локальный чат для ссылок и Markdown
+            Local Link — локальный чат для ссылок и Markdown
             locallink [--profile ПАПКА] КОМАНДА [аргументы]
 
               gui                            Открыть чат (по умолчанию)
@@ -43,7 +43,7 @@ public final class Main {
             int code = run(args);
             if (code != 0) System.exit(code);
         } catch (Exception e) {
-            System.err.println("LocalLink: " + error(e));
+            System.err.println("Local Link: " + error(e));
             System.exit(1);
         }
     }
@@ -103,7 +103,7 @@ public final class Main {
                     Runtime.getRuntime().addShutdownHook(new Thread(node::close, "locallink-stop"));
                 } catch (Exception e) {
                     if (gui) SwingUtilities.invokeAndWait(() -> JOptionPane.showMessageDialog(null,
-                            error(e),"Не удалось запустить LocalLink",JOptionPane.ERROR_MESSAGE));
+                            error(e),"Не удалось запустить Local Link",JOptionPane.ERROR_MESSAGE));
                     throw e;
                 }
             }

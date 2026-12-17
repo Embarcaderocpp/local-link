@@ -68,7 +68,7 @@ final class ChatWindow {
     }
 
     void show() {
-        frame = new JFrame("LocalLink · Локальный чат");
+        frame = new JFrame("Local Link · Локальный чат");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setContentPane(root);
         frame.setSize(1000,680);
@@ -94,7 +94,7 @@ final class ChatWindow {
         var mark = new Round(new GridBagLayout(),MINT,null,12);
         mark.setPreferredSize(new Dimension(35,35));
         mark.add(new JLabel(new Glyph("link",22,SIDE)));
-        top.add(mark,BorderLayout.WEST); top.add(label("LocalLink",22,true,PAPER),BorderLayout.CENTER);
+        top.add(mark,BorderLayout.WEST); top.add(label("Local Link",22,true,PAPER),BorderLayout.CENTER);
         var list = panel(null,null); stack(list);
         top.setMaximumSize(new Dimension(Integer.MAX_VALUE,38));
         list.add(top); list.add(Box.createVerticalStrut(38));
@@ -244,7 +244,7 @@ final class ChatWindow {
                 : filter.equals("link") ? "Здесь появятся ссылки" : filter.equals("text") ? "Здесь появятся тексты" : "Чат готов";
         var headingLabel = label(heading,23,true,INK); headingLabel.setAlignmentX(0.5f); group.add(headingLabel);
         group.add(Box.createVerticalStrut(8));
-        String hint = !paired() ? "Создайте код здесь и введите его в LocalLink на втором устройстве."
+        String hint = !paired() ? "Создайте код здесь и введите его в Local Link на втором устройстве."
                 : filter.equals("link") ? "Отправьте отдельный HTTP(S)-адрес в поле ниже."
                 : "Отправьте ссылку или напишите сообщение внизу.";
         var help = label(hint,12,false,DIM); help.setAlignmentX(0.5f); group.add(help);
@@ -343,7 +343,7 @@ final class ChatWindow {
         var i=new JMenuItem(label); i.setFont(font(13,false)); i.addActionListener(e -> handler.run()); popup.add(i);
     }
     private void confirmChange(String action,String question) {
-        if (JOptionPane.showConfirmDialog(frame,question,"LocalLink",JOptionPane.YES_NO_OPTION)!=JOptionPane.YES_OPTION) return;
+        if (JOptionPane.showConfirmDialog(frame,question,"Local Link",JOptionPane.YES_NO_OPTION)!=JOptionPane.YES_OPTION) return;
         request(action,Map.of(),r -> { offset=0; refresh(true); });
     }
 
@@ -404,7 +404,7 @@ final class ChatWindow {
         row.add(new JLabel("Хранить новые тексты (часы)"));
         var ttl=new JSpinner(new SpinnerNumberModel(Integer.parseInt(status.getOrDefault("hours","24")),1,168,1));
         row.add(ttl); panel.add(row);
-        if (JOptionPane.showConfirmDialog(frame,panel,"Настройки LocalLink",JOptionPane.OK_CANCEL_OPTION,
+        if (JOptionPane.showConfirmDialog(frame,panel,"Настройки Local Link",JOptionPane.OK_CANCEL_OPTION,
                 JOptionPane.PLAIN_MESSAGE)==JOptionPane.OK_OPTION)
             request("settings",Map.of("hours",ttl.getValue().toString(),"autoOpen",""+open.isSelected()),
                     r -> { feedback("Настройки сохранены.",false); refresh(false); });

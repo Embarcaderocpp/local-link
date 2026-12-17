@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">LocalLink</string>
+    <string name="app_name">Local Link</string>
     <string name="menu_icon" translatable="false">⋮</string>
     <string name="send_icon" translatable="false">↑</string>
     <string name="menu">Меню</string>

@@ -23,7 +23,7 @@ public final class Control {
         if (!command.matches("[a-z-]+")) throw new IllegalArgumentException("Недопустимая команда.");
         Properties p;
         try { p = Data.load(descriptor); }
-        catch (NoSuchFileException e) { throw new IOException("Сначала запустите LocalLink: locallink gui или locallink serve."); }
+        catch (NoSuchFileException e) { throw new IOException("Сначала запустите Local Link: locallink gui или locallink serve."); }
         int port = Integer.parseInt(p.getProperty("port"));
         URI uri = URI.create("http://127.0.0.1:" + port + "/control/" + command);
         try {

@@ -29,13 +29,13 @@ public final class InviteWindow {
             SwingUtilities.invokeLater(() -> show(offer));
         } catch (Exception | NoClassDefFoundError e) {
             JOptionPane.showMessageDialog(null,
-                    "Запустите LocalLink и положите LocalLink-QR.jar рядом с locallink.jar.\n" + e.getMessage(),
-                    "LocalLink", JOptionPane.ERROR_MESSAGE);
+                    "Запустите Local Link и положите LocalLink-QR.jar рядом с locallink.jar.\n" + e.getMessage(),
+                    "Local Link", JOptionPane.ERROR_MESSAGE);
         }
     }
 
     private static void show(Map<String,String> offer) {
-        JFrame frame = new JFrame("LocalLink · Подключить телефон");
+        JFrame frame = new JFrame("Local Link · Подключить телефон");
         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         JPanel pane = new JPanel(new BorderLayout(8,12));
         pane.setBorder(BorderFactory.createEmptyBorder(20,20,20,20));
@@ -60,7 +60,7 @@ public final class InviteWindow {
             if (seconds <= 0 || !frame.isDisplayable()) {
                 ((Timer)event.getSource()).stop();
                 frame.dispose();
-            } else status.setText(String.format("Сканируйте в LocalLink на телефоне · %d:%02d",seconds/60,seconds%60));
+            } else status.setText(String.format("Сканируйте в Local Link на телефоне · %d:%02d",seconds/60,seconds%60));
         });
         frame.setContentPane(pane);
         frame.pack();

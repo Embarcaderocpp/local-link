@@ -34,6 +34,6 @@ public final class Invitation {
     }
 
     private static IllegalArgumentException invalid() {
-        return new IllegalArgumentException("Нужен QR-код подключения LocalLink.");
+        return new IllegalArgumentException("Нужен QR-код подключения Local Link.");
     }
 }

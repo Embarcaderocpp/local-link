@@ -299,11 +299,11 @@ public final class MainActivity extends Activity implements LocalLinkApp.Observe
                     ScrollView view=new ScrollView(this); TextView text=text(body,15,"#253C30"); text.setTextIsSelectable(true); text.setPadding(dp(20),dp(12),dp(20),dp(12)); view.addView(text);
                     new AlertDialog.Builder(this).setTitle("Markdown-заметка").setView(view)
                             .setPositiveButton("Скопировать",(d,w) -> {
-                                getSystemService(android.content.ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("LocalLink",body)); notice("Текст скопирован");
+                                getSystemService(android.content.ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("Local Link",body)); notice("Текст скопирован");
                             }).setNeutralButton("Сохранить .md",(d,w) -> {
                                 exportId=id.toString();
                                 startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("text/markdown")
-                                        .addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_TITLE,"LocalLink-"+id.toString().substring(0,8)+".md"),21);
+                                        .addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_TITLE,"Local Link-"+id.toString().substring(0,8)+".md"),21);
                             }).setNegativeButton("Закрыть",null).show();
                 });
             } catch (Exception e) { app.notice(LocalLinkApp.detail(e)); }
@@ -359,12 +359,12 @@ public final class MainActivity extends Activity implements LocalLinkApp.Observe
         if (pairDialog!=null && pairDialog.isShowing()) return;
         if (app.node==null) app.startReceiver();
         LinearLayout form=new LinearLayout(this); form.setOrientation(LinearLayout.VERTICAL); form.setPadding(dp(24),dp(12),dp(24),0);
-        TextView help=text("В одной сети с телефоном откройте LocalLink на ПК. Для QR запустите LocalLink-QR.jar. Для ручного ввода нажмите «Создать код» на ПК.",14,"#65756B"); form.addView(help);
+        TextView help=text("В одной сети с телефоном откройте Local Link на ПК. Для QR запустите LocalLink-QR.jar. Для ручного ввода нажмите «Создать код» на ПК.",14,"#65756B"); form.addView(help);
         Button scan=button("Сканировать QR-код");
         scan.setOnClickListener(v -> {
             pairDialog.dismiss();
             new IntentIntegrator(this).setDesiredBarcodeFormats(IntentIntegrator.QR_CODE)
-                    .setPrompt("Наведите камеру на QR-код LocalLink")
+                    .setPrompt("Наведите камеру на QR-код Local Link")
                     .setOrientationLocked(false).setBeepEnabled(false).initiateScan();
         });
         form.addView(scan);
@@ -383,7 +383,7 @@ public final class MainActivity extends Activity implements LocalLinkApp.Observe
                     app.node.pair(raw,host); app.online=true;
                     app.main.post(() -> { if (!isDestroyed()) { pairDialog.dismiss(); notice("Компьютер подключён"); changed(); } });
                 } catch (Exception e) {
-                    android.util.Log.w("LocalLink","Pairing failed",e);
+                    android.util.Log.w("Local Link","Pairing failed",e);
                     app.main.post(() -> { connect.setEnabled(true); error.setText(LocalLinkApp.detail(e)); });
                 }
             });
@@ -413,9 +413,9 @@ public final class MainActivity extends Activity implements LocalLinkApp.Observe
                 case 3: if (app.node==null) { app.startReceiver(); notice("Запускаем приёмник…"); } else app.stopReceiver(); break;
                 case 4: new AlertDialog.Builder(this).setTitle("Очистить историю на телефоне?").setMessage("Локальные сообщения и временные файлы будут удалены. На ПК история останется.")
                         .setPositiveButton("Очистить",(d,w) -> app.task(n -> { n.clear(); return "История очищена"; })).setNegativeButton("Отмена",null).show(); break;
-                case 5: new AlertDialog.Builder(this).setTitle("Отключить компьютер?").setMessage("Для новой привязки отключите телефон также в меню LocalLink на ПК. История сохраняется.")
+                case 5: new AlertDialog.Builder(this).setTitle("Отключить компьютер?").setMessage("Для новой привязки отключите телефон также в меню Local Link на ПК. История сохраняется.")
                         .setPositiveButton("Отключить",(d,w) -> app.task(n -> { n.forget(); app.online=false; return "Компьютер отключён"; })).setNegativeButton("Отмена",null).show(); break;
-                case 6: new AlertDialog.Builder(this).setTitle("LocalLink 0.1")
+                case 6: new AlertDialog.Builder(this).setTitle("Local Link 0.1")
                         .setMessage("Ссылки и Markdown между вашими устройствами по локальной сети.\n\nТекст хранится временно; исходные переносы и разметка сохраняются. Ссылки остаются до очистки истории.\n\nВ фоне входящие ссылки появляются в уведомлениях. Для приёма откройте приложение и оставьте приём включённым. Энергосбережение Android может приостанавливать сеть.\n\nДля подключения используйте одноразовый код с ПК или отсканируйте QR из LocalLink-QR.jar.").setPositiveButton("Понятно",null).show(); break;
             }
             return true;

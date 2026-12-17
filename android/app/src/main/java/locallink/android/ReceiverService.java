@@ -11,7 +11,7 @@ public final class ReceiverService extends Service {
         PendingIntent stopIntent=PendingIntent.getService(this,2,stop,PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);
         PendingIntent open=PendingIntent.getActivity(this,1,new Intent(this,MainActivity.class),PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);
         startForeground(1,new Notification.Builder(this,"receiver").setSmallIcon(R.drawable.ic_locallink)
-                .setContentTitle("LocalLink · приём включён").setContentText("Ссылки и текст с вашего компьютера")
+                .setContentTitle("Local Link · приём включён").setContentText("Ссылки и текст с вашего компьютера")
                 .setContentIntent(open).setOngoing(true).addAction(new Notification.Action.Builder(null,"Остановить",stopIntent).build()).build());
         ((LocalLinkApp)getApplication()).initialize(() -> {});
     }
