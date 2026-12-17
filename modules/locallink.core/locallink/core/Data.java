@@ -8,6 +8,7 @@ import java.nio.file.attribute.PosixFilePermissions;
 import java.security.*;
 import java.util.*;
 
+/** Форматы локальных свойств и сетевых полей, ограничения ввода и служебные операции профиля. */
 public final class Data {
     public static final int MAX_TEXT = 64 * 1024;
     private static final SecureRandom RANDOM = new SecureRandom();

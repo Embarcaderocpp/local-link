@@ -1,0 +1,2 @@
+import com.cburch.logisim.file.*;import java.io.*;
+public class Ports{public static void main(String[] args)throws Exception{var f=new Loader(null).openLogisimFile(new File(args[0]));for(var c:f.getCircuit("Task3").getNonWires())if(c.getFactory().getName().contains("Gate")){System.out.print(c.getFactory().getName()+" "+c.getLocation()+": ");for(var e:c.getEnds())System.out.print(e.getLocation()+" ");System.out.println();}System.exit(0);}}

@@ -2,3 +2,11 @@
 *.class
 
 /dist/LocalLink-desktop/
+
+/android/.gradle/
+/android/.idea/
+/android/local.properties
+/android/**/build/
+/android/build/
+*.iml
+/dist/*.apk

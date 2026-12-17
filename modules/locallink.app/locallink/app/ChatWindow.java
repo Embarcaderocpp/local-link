@@ -13,6 +13,7 @@ import java.util.*;
 import java.util.function.Consumer;
 import static locallink.app.Skin.*;
 
+/** Окно чата. Сетевые вызовы выполняются в виртуальных потоках, изменения Swing — в EDT. */
 final class ChatWindow {
     private static final int PAGE_SIZE = 35;
     private final Control control;

@@ -1,0 +1,30 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical">
+    <LinearLayout android:id="@+id/header" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="20dp" android:gravity="center_vertical">
+        <ImageView android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/ic_locallink" android:contentDescription="@string/app_name" />
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginStart="12dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/app_name" android:textSize="24sp" android:textStyle="bold" android:textColor="#1D3028" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/subtitle" android:textSize="11sp" android:textColor="#65756B" />
+        </LinearLayout>
+        <Button android:id="@+id/menu" android:layout_width="48dp" android:layout_height="48dp" android:text="@string/menu_icon" android:textSize="28sp" android:background="?android:attr/selectableItemBackgroundBorderless" android:contentDescription="@string/menu" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/connection" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="20dp" android:padding="16dp" android:orientation="vertical" android:background="@drawable/field">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/local" android:textSize="11sp" android:letterSpacing="0.13" android:textColor="#65756B" />
+        <TextView android:id="@+id/peer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="7dp" android:text="@string/connect" android:textSize="18sp" android:textStyle="bold" android:textColor="#1D3028" />
+        <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:textSize="12sp" android:textColor="#65756B" android:accessibilityLiveRegion="polite" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/filters" android:layout_width="match_parent" android:layout_height="52dp" android:paddingHorizontal="20dp" android:gravity="center_vertical">
+        <Button android:id="@+id/all" android:layout_width="wrap_content" android:layout_height="48dp" android:minWidth="66dp" android:text="@string/all" android:textAllCaps="false" android:background="?android:attr/selectableItemBackground" />
+        <Button android:id="@+id/links" android:layout_width="wrap_content" android:layout_height="48dp" android:minWidth="80dp" android:text="@string/links" android:textAllCaps="false" android:background="?android:attr/selectableItemBackground" />
+        <Button android:id="@+id/texts" android:layout_width="wrap_content" android:layout_height="48dp" android:minWidth="80dp" android:text="@string/texts" android:textAllCaps="false" android:background="?android:attr/selectableItemBackground" />
+    </LinearLayout>
+    <ScrollView android:id="@+id/scroll" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true" android:clipToPadding="false" android:paddingHorizontal="20dp">
+        <LinearLayout android:id="@+id/messages" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingBottom="12dp" />
+    </ScrollView>
+    <TextView android:id="@+id/notice" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="24dp" android:paddingVertical="8dp" android:textColor="#226650" android:textSize="12sp" android:visibility="gone" android:accessibilityLiveRegion="polite" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="12dp" android:gravity="bottom" android:background="#F6F7F3">
+        <EditText android:id="@+id/composer" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="48dp" android:maxLines="5" android:inputType="textCapSentences|textMultiLine" android:hint="@string/hint" android:textSize="16sp" android:textColor="#1D3028" android:background="@drawable/field" android:importantForAutofill="no" />
+        <Button android:id="@+id/send" android:layout_width="52dp" android:layout_height="52dp" android:layout_marginStart="8dp" android:text="@string/send_icon" android:textSize="25sp" android:textColor="#FFFFFF" android:background="@drawable/send_background" android:contentDescription="@string/send" />
+    </LinearLayout>
+</LinearLayout>

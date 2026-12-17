@@ -9,6 +9,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.cert.X509Certificate;
 import java.util.Map;
 
+/** Кодирует HTTP-запросы и ответы, ограничивает размер тела и различает отказ узла и сбой связи. */
 final class Wire {
     static class Rejected extends IOException {
         final int status;

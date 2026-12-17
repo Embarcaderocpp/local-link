@@ -9,6 +9,7 @@ import java.security.cert.CertificateException;
 import java.security.cert.X509Certificate;
 import java.util.*;
 
+/** Загружает ключ устройства и формирует TLS-контексты. На сервере право доступа проверяет Node. */
 final class Identity {
     final String pin;
     private final KeyManager[] keys;

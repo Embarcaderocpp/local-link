@@ -7,9 +7,11 @@ import java.net.URI;
 import java.util.Locale;
 import java.util.Optional;
 
+/** Проверяет одиночные HTTP(S)-адреса и передаёт их системному обработчику браузера. */
 public final class Links {
     private Links() {}
 
+    /** Возвращает проверенный URI с ASCII-именем хоста. Пустой результат направляет сообщение в модуль текста. */
     public static Optional<URI> singleUrl(String text) {
         try {
             String value = text.strip();
@@ -35,6 +37,7 @@ public final class Links {
         return Optional.empty();
     }
 
+    /** Проверяет адрес повторно и запрашивает открытие в браузере. Загрузка страницы не отслеживается. */
     public static void open(String text) throws IOException {
         URI uri = singleUrl(text).orElseThrow(() -> new IOException("Открывать можно только HTTP(S)-ссылки."));
         try {

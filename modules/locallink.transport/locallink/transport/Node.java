@@ -14,6 +14,7 @@ import java.util.*;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicLong;
 
+/** Владелец профиля, истории, сетевого приёмника и локального интерфейса команд. */
 public final class Node implements AutoCloseable {
     public static final int DEFAULT_PORT = Discovery.DEFAULT_PORT;
     private record Peer(String pin, String name, String host, int port, boolean pending) {
@@ -52,6 +53,16 @@ public final class Node implements AutoCloseable {
 
     private Node(Path root) { this.root = root; }
 
+    /**
+     * Запускает единственный приёмник профиля. Владелец вызывает {@link #close()} при завершении.
+     * @param profile папка локальных данных
+     * @param name имя устройства или {@code null} для сохранённого имени
+     * @param bind адрес локального интерфейса
+     * @param port общий порт TCP и UDP, ноль для автоматического выбора
+     * @param noOpen отключить автооткрытие ссылок при запуске
+     * @return работающий узел
+     * @throws Exception при недоступности профиля, ключа или портов
+     */
     public static Node start(Path profile, String name, String bind, int port, boolean noOpen) throws Exception {
         Node node = new Node(profile.toAbsolutePath().normalize());
         try {
@@ -179,6 +190,7 @@ public final class Node implements AutoCloseable {
         return Map.of("name", name);
     }
 
+    /** Проверяет клиентский сертификат и обрабатывает запрос с другого устройства. Браузер запускается после сохранения. */
     private Map<String,String> remote(HttpExchange exchange) throws Exception {
         HttpsExchange tls = (HttpsExchange) exchange;
         String pin = Identity.fingerprint((X509Certificate) tls.getSSLSession().getPeerCertificates()[0]);
@@ -259,6 +271,7 @@ public final class Node implements AutoCloseable {
         }
     }
 
+    /** Отправляет сохранённую запись. После сетевого сбоя повторяет поиск адресата и запрос с тем же UUID. */
     private Map<String,String> deliver(Peer p, History.Entry entry) throws IOException {
         if (entry.incoming() || !entry.peer().equals(p.pin)) throw new IOException("Это не исходящее сообщение этому устройству.");
         if (entry.state().equals("sent")) return Map.of("id", entry.id().toString(), "state", "sent", "note", "Уже доставлено.");
@@ -294,6 +307,7 @@ public final class Node implements AutoCloseable {
         return e;
     }
 
+    /** Обрабатывает команды локального клиента после проверки токена профиля. */
     private Map<String,String> command(String command, Map<String,String> args) throws IOException {
         return switch (command) {
             case "status" -> status();

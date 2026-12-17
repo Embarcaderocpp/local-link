@@ -1,0 +1,17 @@
+dependencies {
+    implementation project(':pairing')
+    implementation 'com.google.zxing:core:3.5.3'
+    compileOnly files('../../dist/locallink.jar')
+    testImplementation files('../../dist/locallink.jar')
+    testImplementation 'junit:junit:4.13.2'
+}
+java { sourceCompatibility = JavaVersion.VERSION_21; targetCompatibility = JavaVersion.VERSION_21 }
+jar {
+    dependsOn configurations.runtimeClasspath
+    archiveFileName = 'LocalLink-QR.jar'
+    manifest { attributes 'Main-Class': 'locallink.qr.InviteWindow', 'Class-Path': 'locallink.jar dist/locallink.jar' }
+    from { configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) } }
+    exclude 'META-INF/MANIFEST.MF', 'module-info.class'
+    from('../licenses') { into 'META-INF' }
+}
+test { useJUnit() }

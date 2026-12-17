@@ -10,7 +10,7 @@ import java.time.*;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicLong;
 
-/** Only the process holding the profile lock opens this store. */
+/** История одного профиля. Операции синхронизированы в пределах экземпляра, время задаёт Clock. */
 public final class History {
     public static final int MAX_HOURS = 168;
     public record Entry(UUID id, String peer, boolean incoming, boolean link, long created, long expires,
@@ -38,6 +38,7 @@ public final class History {
     private final Map<UUID, Entry> entries = new HashMap<>();
     private final AtomicLong revision = new AtomicLong();
 
+    /** Восстанавливает индекс из метаданных, удаляет осиротевшие файлы и просроченные тексты. */
     public History(Path root, Clock clock) throws IOException {
         this.clock = clock;
         events = root.resolve("events");
@@ -65,6 +66,7 @@ public final class History {
         purge();
     }
 
+    /** Версия содержимого в текущем процессе. После перезапуска отсчёт начинается заново. */
     public long revision() { return revision.get(); }
 
     private void commit(Entry entry) throws IOException {
@@ -81,6 +83,7 @@ public final class History {
         revision.incrementAndGet();
     }
 
+    /** Удаляет истёкшие записи и повторяет незавершённую очистку файлов. */
     public synchronized void purge() throws IOException {
         long now = clock.millis();
         for (Entry entry : List.copyOf(entries.values())) {
@@ -98,6 +101,14 @@ public final class History {
             throw new IllegalArgumentException("Максимальный размер сообщения — 64 КиБ в UTF-8.");
     }
 
+    /**
+     * Сохраняет исходящее сообщение со статусом {@code pending} до сетевого запроса.
+     * @param peer отпечаток сертификата адресата
+     * @param body исходная строка, до 64 КиБ в UTF-8
+     * @param hours срок для текста в часах, от 1 до 168
+     * @return запись с новым UUID, который следует использовать при повторной доставке
+     * @throws IOException при ошибке записи профиля
+     */
     public synchronized Entry outgoing(String peer, String body, int hours) throws IOException {
         validateBody(body);
         long now = clock.millis();
@@ -106,6 +117,17 @@ public final class History {
                 url.isEmpty() ? now + Duration.ofHours(hours).toMillis() : 0, url, body);
     }
 
+    /**
+     * Регистрирует входящее сообщение до передачи управления браузеру или интерфейсу.
+     * @param id UUID, назначенный отправителем
+     * @param peer проверенный отпечаток сертификата отправителя
+     * @param created время отправки в миллисекундах Unix
+     * @param expires абсолютный срок удаления в миллисекундах Unix, для ссылки ноль
+     * @param body полное содержимое сообщения
+     * @return результат с {@code first() == true} только при первом сохранении
+     * @throws IllegalArgumentException при конфликте UUID, неверном времени или содержимом
+     * @throws IOException при ошибке сохранения
+     */
     public synchronized Accepted receive(UUID id, String peer, long created, long expires, String body) throws IOException {
         validateBody(body);
         long now = clock.millis();
@@ -157,6 +179,7 @@ public final class History {
         commit(e.withState(state, e.url));
     }
 
+    /** Читает полный исходный текст из файла либо адрес из метаданных. Проверяет срок хранения. */
     public synchronized String body(UUID id) throws IOException {
         Entry e = get(id);
         return e.link ? e.url : Files.readString(Markdown.path(markdown, id), StandardCharsets.UTF_8);
@@ -167,6 +190,10 @@ public final class History {
         return Markdown.path(markdown, id);
     }
 
+    /**
+     * Отбирает страницу от новых записей к старым, затем выводит её в хронологическом порядке.
+     * Каждая строка содержит поля в кодировке формы. Для копирования используйте {@link #body(UUID)}.
+     */
     public synchronized String rows(String peer, String filter, int limit, int offset) throws IOException {
         purge();
         if (limit < 1 || limit > 100 || offset < 0) throw new IllegalArgumentException("Недопустимый диапазон истории.");
@@ -191,6 +218,7 @@ public final class History {
         return rows.toString();
     }
 
+    /** Очищает локальный чат с указанным узлом. Входящие UUID сохраняются для защиты от повторов. */
     public synchronized void clear(String peer) throws IOException {
         for (Entry e : List.copyOf(entries.values())) {
             if (!e.peer.equals(peer)) continue;

@@ -12,6 +12,7 @@ import java.util.*;
 import java.util.concurrent.CountDownLatch;
 import javax.swing.*;
 
+/** Запускает приёмник или подключает CLI и Swing к уже работающему профилю. */
 public final class Main {
     static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("dd.MM HH:mm").withZone(ZoneId.systemDefault());
     private static final String HELP = """

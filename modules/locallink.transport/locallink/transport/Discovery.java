@@ -11,6 +11,7 @@ import java.time.Duration;
 import java.util.*;
 import java.util.function.Supplier;
 
+/** Обнаружение по UDP. При привязке ответ проверяется по коду, при повторном поиске — по отпечатку. */
 final class Discovery implements AutoCloseable {
     static final int DEFAULT_PORT = 45873;
     private static final String ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";

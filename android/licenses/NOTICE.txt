@@ -1,0 +1,5 @@
+LocalLink uses ZXing Core (ZXing authors), ZXing Android Embedded (Journey Mobile)
+and AndroidX Core (Android Open Source Project) under Apache License 2.0.
+https://github.com/zxing/zxing
+https://github.com/journeyapps/zxing-android-embedded
+https://android.googlesource.com/platform/frameworks/support/

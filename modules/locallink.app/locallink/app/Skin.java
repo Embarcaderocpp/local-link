@@ -6,6 +6,7 @@ import java.awt.*;
 import java.awt.geom.*;
 import java.util.Arrays;
 
+/** Общие компоненты, цвета и векторные значки настольного чата. */
 final class Skin {
     static final Color SIDE = new Color(0x182D2A), ACTIVE = new Color(0x304B44), MINT = new Color(0xB7F1CC);
     static final Color CANVAS = new Color(0xF7F9F5), PAPER = Color.WHITE, INK = new Color(0x192F29);

@@ -13,6 +13,7 @@ import java.util.*;
 import java.util.function.BiConsumer;
 import static locallink.app.Skin.*;
 
+/** Строит страницу истории из сокращённых строк. Для действий передаёт обработчику UUID сообщения. */
 final class Transcript extends JPanel implements Scrollable {
     private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.forLanguageTag("ru"));
     private static final DateTimeFormatter HOUR = DateTimeFormatter.ofPattern("HH:mm");

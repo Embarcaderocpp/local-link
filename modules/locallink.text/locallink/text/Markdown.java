@@ -7,6 +7,7 @@ import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+/** Сохраняет исходный Markdown и отдельно строит представление для окна чата. */
 public final class Markdown {
     private static final Pattern INLINE = Pattern.compile("(`[^`\\n]+`|\\*\\*[^*\\n]+\\*\\*|\\*[^*\\n]+\\*)");
     private static final Pattern HEADING = Pattern.compile("^(#{1,6}) (.+)$");
@@ -18,6 +19,7 @@ public final class Markdown {
         return directory.resolve(id + ".md");
     }
 
+    /** Записывает UTF-8 во временный файл и публикует его под именем из UUID после завершения записи. */
     public static void save(Path directory, UUID id, String body) throws IOException {
         Path temp = Files.createTempFile(directory, ".writing-", ".tmp");
         try {
@@ -54,7 +56,7 @@ public final class Markdown {
         return html.append(escape(text.substring(end))).toString();
     }
 
-    /** Render a local, inert subset. Only our own markup reaches Swing's HTML parser. */
+    /** Строит HTML для Swing из подмножества Markdown. Входные HTML-теги выводятся как текст. */
     public static String render(String source) {
         StringBuilder html = new StringBuilder();
         boolean code = false;
